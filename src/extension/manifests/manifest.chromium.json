@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Daybit — Mindful Activity & Study Tracker",
+  "version": "1.0.0",
+  "description": "Local-first browser screen time and study tracker adhering to NIRAV privacy principles. Zero full URLs, zero keylogging, zero surveillance.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1aDdy8WZj93FV4+E05EmjjXy+LY+vCH62Wxy07wEmhN94jMcZ/l9fZHN1230tz1bA5bt0+H9gQHeTuCSkuLdTK8TkvXJ3sDCe3Oos9Jt6ENrBgKMTkSgOYa3rz5YLpXcP8NGY4/RE6JwHkL6Tt4FfVzYgiqI5mzyPjA8VXuGhx1IxxG3NWtmsOZH+BNbTIWTpcbTu1zjAI05FQQ3LrQPrQ3Zi4BPrbdAWG9mMkh6XMrz+mL6DCsG/52dK69fGyfInTkzu7ST5C/qUJ7iHaJG9VXw6HjOURzSbgH0JqHg/P6cMzd/cq4MhgbpYK44kHwiypRv/s2FAeZJFoUPUI0+hwIDAQAB",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/index.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    },
+    "default_title": "Daybit: Browser Screen Time"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["youtubeIdentity.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "tabs",
+    "idle",
+    "alarms",
+    "storage",
+    "nativeMessaging"
+  ],
+  "minimum_chrome_version": "102"
+}
+

@@ -1,0 +1,85 @@
+node_modules/
+dist/
+dist-extension/
+build/
+.cache/
+.env*
+*.local
+.vite/
+vite.config.*.timestamp-*
+*.tsbuildinfo
+*-debug.log*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+*.log
+.claude-replay.*
+.tmp-*
+/.figma/design-context/
+
+# Platform-managed agentplat state, not project source. In the
+# client-initiated single-repo workspace layout (make's `Path: "."` spec) the
+# repo root IS the workspace root, so these land inside this repo rather than
+# beside it.
+/.plugins/
+/.opencode-skills/
+
+# Local databases, storage & OS artifacts
+*.sqlite
+*.sqlite3
+*.db
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Cryptographic private keys & secrets (strictly never commit)
+*.pem
+*.key
+secrets/
+.keys/
+daybit-dev.pem
+
+# Daybit local scratch data, databases and backups
+scratch/
+backups/
+*.backup
+*.bak
+*.old
+DAYBIT-*-REVIEW.zip
+scratch/*.zip
+*.tmp.zip
+
+# SQLite journals
+*-wal
+*-shm
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+
+# Cargo build outputs
+/target/
+/**/target/
+
+# Distribution and machine-specific build outputs
+dist-legal/
+release-checksums.json
+SHA256SUMS.txt
+*.wsb
+
+# Signing and generated installer artifacts
+*.sig
+*.pfx
+*.p12
+*.cer
+*.crt
+
+# Quiz Desk Volume 2 recovery checkpoints
+/.volume2-recovery-09/
+/.volume2-recovery-10/
+/.volume2-recovery-11/
+/.volume2-recovery-12/
+/.volume2-recovery-13/

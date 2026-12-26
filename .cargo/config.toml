@@ -1,0 +1,6 @@
+# Daybit Build Pipeline Storage Guardrails (Phase A)
+# Enforces a unified shared target directory for all Cargo builds, tests, and checks.
+# Prevents duplicate multi-gigabyte compilation trees from being created across the workspace.
+
+[build]
+target-dir = "src-tauri/target"

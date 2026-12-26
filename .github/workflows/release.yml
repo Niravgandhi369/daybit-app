@@ -1,0 +1,77 @@
+name: Release Daybit Desktop
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build & Publish Signed Windows Release
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+          fetch-depth: 0
+
+      - name: Checkout Git LFS assets
+        run: git lfs checkout
+
+      - name: Setup pnpm toolchain
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.3.4
+
+      - name: Setup Node.js runtime
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify Cargo target guardrails
+        run: pnpm verify:target-guardrails
+
+      - name: Prepare native messaging host
+        run: pnpm prepare:native-host
+
+      - name: Build frontend distribution
+        run: pnpm build
+
+      - name: Build and Publish Signed Release
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          DAYBIT_SIGN_THUMBPRINT: ${{ secrets.DAYBIT_SIGN_THUMBPRINT }}
+          DAYBIT_TIMESTAMP_URL: 'http://ts.ssl.com'
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: 'Daybit ${{ github.ref_name }}'
+          releaseBody: |
+            Official Daybit desktop release ${{ github.ref_name }} for Windows.
+
+            ### Release Assets & Automated Verification
+            - **Installer:** `Daybit_${{ github.ref_name }}_x64-setup.exe`
+            - **Minisign Signature:** `Daybit_${{ github.ref_name }}_x64-setup.exe.sig`
+            - **Updater Manifest:** `latest.json`
+
+            This release package is cryptographically signed with the official Daybit production updater key.
+          releaseDraft: false
+          prerelease: false
+          args: --bundles nsis

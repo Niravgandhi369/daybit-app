@@ -1,0 +1,6 @@
+CHROME=P:\Downloads\Project\tempo-figma-make-source\scratch\test_installed_daybit\daybit-host-chrome.json
+BRAVE=P:\Downloads\Project\tempo-figma-make-source\scratch\test_installed_daybit\daybit-host-chrome.json
+EDGE=P:\Downloads\Project\tempo-figma-make-source\scratch\test_installed_daybit\daybit-host-chrome.json
+FIREFOX=P:\Downloads\Project\tempo-figma-make-source\scratch\test_installed_daybit\daybit-host-firefox.json
+DEV_MANIFEST_CHROME=P:\Downloads\Project\tempo-figma-make-source - Copy\src-tauri\target\debug\daybit-host-chrome.json
+DEV_MANIFEST_FIREFOX=P:\Downloads\Project\tempo-figma-make-source - Copy\src-tauri\target\debug\daybit-host-firefox.json

@@ -1,0 +1,87 @@
+[
+  {
+    "type": "insert",
+    "entity": "cycle_configurations",
+    "record": {
+      "id": "cfg_1795888687718",
+      "userId": "usr-local-demo",
+      "deviceId": "device_browser_local",
+      "configurationVersion": 3,
+      "resetTime": "04:00",
+      "timezone": "UTC",
+      "weekStartDay": "monday",
+      "effectiveTimestamp": "2026-11-28T17:58:07.718Z",
+      "createdAt": "2026-11-28T17:58:07.718Z",
+      "syncStatus": "pending_sync"
+    }
+  },
+  {
+    "type": "insert",
+    "entity": "tracking_settings",
+    "record": {
+      "id": "settings_local",
+      "userId": "usr-local-demo",
+      "deviceId": "device_browser_local",
+      "appConsent": "prompt",
+      "websiteConsent": "prompt",
+      "idleConsent": "prompt",
+      "appTrackingEnabled": false,
+      "websiteTrackingEnabled": false,
+      "idleDetectionEnabled": false,
+      "idleThresholdMinutes": 5,
+      "askWhenReturning": true,
+      "focusRemindersEnabled": false,
+      "trackingDetailLevel": "basic",
+      "isPaused": false,
+      "pauseUntil": null,
+      "excludedApps": [
+        "1Password",
+        "Messages"
+      ],
+      "excludedDomains": [
+        "bank.example.com"
+      ],
+      "localRetentionDays": 90,
+      "tombstoneRetentionDays": 30,
+      "cloudSyncEnabled": false,
+      "encryptAtRest": true,
+      "cycleResetTime": "04:00",
+      "cycleTimezone": "UTC",
+      "cycleConfigurationVersion": 3,
+      "weekStartDay": "monday",
+      "syncStatus": "local_only",
+      "version": 3,
+      "createdAt": "2026-11-28T17:58:05.436Z",
+      "updatedAt": "2026-11-28T17:58:07.718Z",
+      "launchOnWindowsStartup": false
+    }
+  },
+  {
+    "type": "insert",
+    "entity": "goal_achievement_events",
+    "record": {
+      "id": "gae_daily_2026-11-30",
+      "userId": "usr-local-demo",
+      "cycleDate": "2026-11-30",
+      "goalType": "daily",
+      "targetSeconds": 7200,
+      "achievedAt": "2026-11-28T17:58:07.718Z",
+      "revokedAt": "2026-11-28T17:58:07.718Z",
+      "celebrated": false
+    }
+  },
+  {
+    "type": "insert",
+    "entity": "goal_achievement_events",
+    "record": {
+      "id": "gae_weekly_2026-11-30",
+      "userId": "usr-local-demo",
+      "cycleDate": "2026-11-30",
+      "goalType": "weekly",
+      "targetSeconds": 43200,
+      "achievedAt": "2026-11-28T17:58:07.718Z",
+      "revokedAt": "2026-11-28T17:58:07.718Z",
+      "celebrated": false
+    }
+  }
+]

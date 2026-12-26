@@ -1,0 +1,5 @@
+# Daybit Build Pipeline Storage Guardrails (Phase A)
+# When cargo is invoked directly from inside the src-tauri directory.
+
+[build]
+target-dir = "target"

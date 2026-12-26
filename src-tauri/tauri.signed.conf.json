@@ -1,0 +1,16 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "bundle": {
+    "windows": {
+      "signCommand": {
+        "cmd": "cmd",
+        "args": [
+          "/c",
+          "..\\scripts\\sign-windows.cmd",
+          "%1"
+        ]
+      }
+    }
+  }
+}
+

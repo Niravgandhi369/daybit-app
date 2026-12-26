@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Daybit — Mindful Activity & Study Tracker",
+  "version": "1.0.0",
+  "description": "Local-first browser screen time and study tracker adhering to NIRAV privacy principles. Zero full URLs, zero keylogging, zero surveillance.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/index.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    },
+    "default_title": "Daybit: Browser Screen Time"
+  },
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["youtubeIdentity.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "tabs",
+    "idle",
+    "alarms",
+    "storage",
+    "nativeMessaging"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "daybit-tracker@daybit.app",
+      "strict_min_version": "115.0"
+    }
+  }
+}
+

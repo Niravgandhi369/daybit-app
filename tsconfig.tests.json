@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src",
+    "vite.config.ts",
+    "tests/unit/cross_system_net_classification_accounting.test.ts",
+    "tests/unit/focused_exclusive_classification_closure.test.ts",
+    "tests/unit/individual_video_rules_authoritative_classification.test.ts",
+    "tests/unit/study_session_history_sorting.test.ts",
+    "tests/unit/study_streak_evolving_flame.test.ts",
+    "tests/unit/website_classification_persistence_refresh.test.ts",
+    "tests/unit/windows_autostart.test.ts",
+    "tests/unit/youtube_attribution_breakdown.test.ts",
+    "tests/unit/youtube_video_playlist_channel_rules.test.ts"
+  ]
+}

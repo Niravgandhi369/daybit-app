@@ -1,0 +1,10 @@
+{
+  "name": "app.daybit.desktop",
+  "description": "Daybit Desktop Native Messaging Host",
+  "path": "daybit-host.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://mkiklibmjakkbpdlalfdabocieimhjcj/"
+  ]
+}
+
