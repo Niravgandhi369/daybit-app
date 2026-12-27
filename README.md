@@ -58,4 +58,4 @@ Daybit stores activity, idle, and study data locally in SQLite (desktop) or Inde
 
 ## Licensing
 
-License selection is pending final owner confirmation. Third-party dependency attributions are tracked in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+Daybit is released under the [MIT License](LICENSE). Third-party dependency attributions and license notices are tracked in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) and [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md).

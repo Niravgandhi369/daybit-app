@@ -1,16 +1,15 @@
 # Daybit — Third-Party Software and Asset Licenses
 **Comprehensive Third-Party Attribution & License Notice Inventory**
 
-*Last updated: November 12, 2026*  
-*Document Version: 1.2.0 (Task 6.4 Stage 3 Correction)*  
-*Standard Alignment: NIRAV-LEGAL-001 v2.0 · NUPSF v0.1*  
-*Status: PREPARED TECHNICAL DRAFT — LEGAL COUNSEL REVIEW & INSTALLER INTEGRATION PENDING*
+*Last updated: December 27, 2026*  
+*Document Version: 1.3.0*  
+*Status: FINALIZED FOR MIT SOURCE RELEASE*
 
 ---
 
-> [!IMPORTANT]
-> **Pre-Release Technical Notice Draft — Formal Legal Counsel Review Pending.**  
-> This document establishes a verified, evidence-based third-party software license inventory for Daybit Desktop and its companion browser extension. Dependency reachability has been recomputed across both the Rust/Cargo and Node.js/pnpm ecosystems, distinguishing lockfile metadata, target-specific graph reachability, and actual linked/bundled code. Notice delivery within the installed binary package remains gated on installer configuration integration (Milestone 4: OPEN) and Tier 3 runtime sandbox qualification (Milestone 5: NOT RUN). Daybit v1.0.0 remains **NOT READY** for release.
+> [!NOTE]
+> **Third-Party Software & Asset Inventory.**  
+> This document records the third-party software and asset licenses for Daybit Desktop and its companion browser extension. Daybit's own source code is released under the [MIT License](./LICENSE); third-party components retain their respective licenses as compiled in [THIRD-PARTY-NOTICES.txt](./THIRD-PARTY-NOTICES.txt). Binary installer distribution remains deferred pending Authenticode code signing.
 
 ---
 
@@ -31,7 +30,7 @@ Daybit adheres to open-source licensing principles:
 ### 2.1. Audio Feedback (Sound Effects)
 - **Status:** 100% Procedurally Synthesized (Zero Third-Party Audio Files).
 - **Implementation:** All sound effects (focus session start chime, break notification tone, completion bell) are generated programmatically in real time using the browser-native W3C Web Audio API (`AudioContext`) in [`soundService.ts`](./src/core/feedback/soundService.ts).
-- **Licensing:** The procedural waveform equations and synthesis parameters constitute original proprietary code of Daybit. No third-party MP3, WAV, OGG, or FLAC audio samples are bundled, downloaded, or distributed.
+- **Licensing:** The procedural waveform equations and synthesis parameters are original Daybit source code released under the [MIT License](./LICENSE). No third-party MP3, WAV, OGG, or FLAC audio samples are bundled, downloaded, or distributed.
 
 ### 2.2. Graphical Icons and Visual Assets
 - **Lucide Icons (`lucide-react`):**
@@ -39,7 +38,7 @@ Daybit adheres to open-source licensing principles:
   - **Copyright:** Copyright (c) 2026 Lucide Icons and Contributors. Portions Copyright (c) 2013-present Cole Bemis (Feather Icons - MIT).
   - **Use:** Dashboard navigation, buttons, and status indicators.
 - **Custom Application SVGs & Brand Logos:**
-  - **License:** Proprietary (All rights reserved by Daybit / Nirav Joshi).
+  - **License:** MIT License (see [LICENSE](./LICENSE)).
   - **Includes:** Daybit application logo, platform icons, custom status badges, and specialized timeline indicators.
 
 ---
@@ -900,10 +899,6 @@ When release packaging is authorized:
 ## 7. Legal and Owner Decision Boundaries
 
 The technical completion of this inventory is an engineering preparation deliverable. The following decisions remain reserved for the project owner or qualified legal counsel:
-1. **MPL Source-Access Mechanism & Legal Interpretation:** Determining whether upstream repository URLs satisfy Section 3.2 for executable distribution, or establishing an explicit source-code tarball archive or offer.
-2. **Formal Legal Sign-Off:** Review and formal approval of `PRIVACY-POLICY.md`, `PROPOSED-EULA.md`, and `THIRD-PARTY-LICENSES.md`.
-3. **Entity & Contact Placeholder Finalization:** Designation of the formal legal entity name and support contact email address.
-4. **Browser Extension Distribution Role:** Decision whether browser companion extensions will be distributed via official browser web stores only, or also via standalone `.zip` downloads.
-5. **Code Signing vs. Unsigned Public Beta:** Formal determination of whether to acquire an Authenticode Code Signing Certificate or publish under an explicit unsigned beta policy.
-
-Daybit v1.0.0 remains **NOT READY** for public or beta release until all outstanding release gates are independently satisfied.
+1. **MPL Source-Access Mechanism:** Upstream crate repositories and source archives remain available for binary distributions when signed Windows installers are later published.
+2. **Third-Party & Privacy Documentation:** Maintain [PRIVACY-POLICY.md](./PRIVACY-POLICY.md), [THIRD-PARTY-NOTICES.txt](./THIRD-PARTY-NOTICES.txt), and [THIRD-PARTY-LICENSES.md](./THIRD-PARTY-LICENSES.md) alongside [LICENSE](./LICENSE).
+3. **Code Signing vs. Source-Only Release:** Signed Windows installer distribution remains deferred pending an Authenticode Code Signing Certificate; source code is released under the MIT License.
