@@ -20,6 +20,8 @@ import { studyService } from '../../src/core/services/mock/mockStudyService'
 import { reportService } from '../../src/core/services/mock/mockReportService'
 import { DemoDataRegistry } from '../../src/core/services/demo/demoDataRegistry'
 import { dataModeService } from '../../src/core/services/dataModeService'
+import { getCycleBounds } from '../../src/core/utils/cycle'
+import { settingsService } from '../../src/core/services/mock/mockSettingsService'
 import {
   AMBIGUOUS_LABEL,
   AMBIGUOUS_BROWSING_LABEL,
@@ -289,16 +291,32 @@ test('Vector 11: Manual activity additions and edits respect Ambiguous classific
   const initialAmbGroup = initialTopApps.find((a) => a.name === AMBIGUOUS_LABEL)
   const initialAmbMins = initialAmbGroup ? initialAmbGroup.minutes : 0
 
-  // Add manual session for CustomWork (45 minutes = 2700 sec)
-  await trackingService.addManualSession({
-    appName: 'CustomWork',
-    startTime: `${targetCycleDate}T14:00:00.000Z`,
-    endTime: `${targetCycleDate}T14:45:00.000Z`,
-    durationSeconds: 2700,
-    category: 'Development',
-    classification: 'Ambiguous',
-    sourceType: 'app',
+  // Add manual session for CustomWork (45 minutes = 2700 sec) in a non-overlapping UTC-epoch slot within targetCycleDate
+  const settings = settingsService.getSettings()
+  const bounds = getCycleBounds(targetCycleDate, {
+    resetTime: settings.cycleResetTime || '00:00',
+    timezone: settings.cycleTimezone || 'auto',
+    weekStartDay: settings.weekStartDay || 'monday',
   })
+  const manualStartMs = bounds.startEpochMs + 3600 * 1000
+  const manualEndMs = manualStartMs + 2700 * 1000
+  const origNow = Date.now
+  if (origNow() < manualEndMs + 5000) {
+    Date.now = () => manualEndMs + 60_000
+  }
+  try {
+    await trackingService.addManualSession({
+      appName: 'CustomWork',
+      startTime: new Date(manualStartMs).toISOString(),
+      endTime: new Date(manualEndMs).toISOString(),
+      durationSeconds: 2700,
+      category: 'Development',
+      classification: 'Ambiguous',
+      sourceType: 'app',
+    })
+  } finally {
+    Date.now = origNow
+  }
 
   const updatedTopApps = trackingService.getTopApps('Daily', testDate)
   const customInTop = updatedTopApps.find((a) => a.name === 'CustomWork')

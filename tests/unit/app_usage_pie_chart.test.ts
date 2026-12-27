@@ -1,5 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
 
 // Polyfill in-memory localStorage for Node test runner
 const memoryStore: Record<string, string> = {}
@@ -183,42 +185,40 @@ test('7. Responsive Center Duration Sizing: Prevents text overlap and maintains 
 })
 
 test('8. Structural Invariant: Section order and compact Basic Mode privacy indicator', () => {
-  import('fs').then((fs) => {
-    const timelineSource = fs.readFileSync(
-      'P:/Downloads/Project/tempo-figma-make-source/src/pages/dashboard/ActivityTimelinePage.tsx',
-      'utf-8'
-    )
+  const timelineSource = fs.readFileSync(
+    path.resolve(import.meta.dirname, '../../src/pages/dashboard/ActivityTimelinePage.tsx'),
+    'utf-8'
+  )
 
-    // Invariant 1: Compact indicator near section heading
-    assert.ok(
-      timelineSource.includes('Basic Mode · Daily aggregates only'),
-      'Must contain compact Basic Mode indicator'
-    )
+  // Invariant 1: Compact indicator near section heading
+  assert.ok(
+    timelineSource.includes('Basic Mode · Daily aggregates only'),
+    'Must contain compact Basic Mode indicator'
+  )
 
-    // Invariant 2: Small Info control present
-    assert.ok(
-      timelineSource.includes('<Info className="size-3.5" />'),
-      'Must provide access to full privacy explanation through a small information icon'
-    )
+  // Invariant 2: Small Info control present
+  assert.ok(
+    timelineSource.includes('<Info className="size-3.5" />'),
+    'Must provide access to full privacy explanation through a small information icon'
+  )
 
-    // Invariant 3: Large shield icon removed from main activity panel
-    assert.ok(
-      !timelineSource.includes('<ShieldCheck className="size-5" />') &&
-      !timelineSource.includes('<ShieldCheck className="size-6" />'),
-      'Large shield icon must be removed from the main activity panel'
-    )
+  // Invariant 3: Large shield icon removed from main activity panel
+  assert.ok(
+    !timelineSource.includes('<ShieldCheck className="size-5" />') &&
+    !timelineSource.includes('<ShieldCheck className="size-6" />'),
+    'Large shield icon must be removed from the main activity panel'
+  )
 
-    // Invariant 4: Pie chart centered horizontally above cards
-    assert.ok(
-      timelineSource.includes('<AppUsagePieChart'),
-      'AppUsagePieChart must be mounted'
-    )
+  // Invariant 4: Pie chart centered horizontally above cards
+  assert.ok(
+    timelineSource.includes('<AppUsagePieChart'),
+    'AppUsagePieChart must be mounted'
+  )
 
-    // Invariant 5: Two-column cards below pie chart
-    assert.ok(
-      timelineSource.includes('grid-cols-1 sm:grid-cols-2'),
-      'Cards must be in a responsive 2-column grid below the pie chart'
-    )
-  })
+  // Invariant 5: Two-column cards below pie chart
+  assert.ok(
+    timelineSource.includes('grid-cols-1 sm:grid-cols-2'),
+    'Cards must be in a responsive 2-column grid below the pie chart'
+  )
 })
 

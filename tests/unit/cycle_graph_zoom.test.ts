@@ -1,5 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
 
 // Polyfill in-memory localStorage for Node test runner
 const memoryStore: Record<string, string> = {}
@@ -409,24 +411,22 @@ test('10. Viewport-Only Data Range Projection: only horizontal time window chang
 })
 
 test('11. Non-Passive Event Registration Safeguard: verifies browser-level page zoom prevention', () => {
-  import('fs').then((fs) => {
-    const usageChartSource = fs.readFileSync(
-      'P:/Downloads/Project/tempo-figma-make-source/src/components/charts/UsageChart.tsx',
-      'utf-8'
-    )
+  const usageChartSource = fs.readFileSync(
+    path.resolve(import.meta.dirname, '../../src/components/charts/UsageChart.tsx'),
+    'utf-8'
+  )
 
-    // Must attach wheel listener directly with { passive: false }
-    assert.ok(
-      usageChartSource.includes("addEventListener('wheel', onWheel, { passive: false })"),
-      'Wheel listener must be non-passive to allow e.preventDefault()'
-    )
+  // Must attach wheel listener directly with { passive: false }
+  assert.ok(
+    usageChartSource.includes("addEventListener('wheel', onWheel, { passive: false })"),
+    'Wheel listener must be non-passive to allow e.preventDefault()'
+  )
 
-    // Must attach touchmove listener with { passive: false }
-    assert.ok(
-      usageChartSource.includes("addEventListener('touchmove', onTouchMove, { passive: false })"),
-      'Touchmove listener must be non-passive to prevent mobile page pinch zoom'
-    )
-  })
+  // Must attach touchmove listener with { passive: false }
+  assert.ok(
+    usageChartSource.includes("addEventListener('touchmove', onTouchMove, { passive: false })"),
+    'Touchmove listener must be non-passive to prevent mobile page pinch zoom'
+  )
 })
 
 test('12. DST Graph-Label Correction: 23-hour spring-forward skips local hour and ends at 12 AM', () => {
